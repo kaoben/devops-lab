@@ -5,8 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Start server and run health check
+      - name: Build image
+        run: docker build -t devops-lab .
+      - name: Run container and check it
         run: |
-          python3 -m http.server 8000 --bind 127.0.0.1 > server.log 2>&1 &
-          sleep 2
+          docker run -d --name web -p 127.0.0.1:8000:8000 devops-lab
+          sleep 3
           ./check.sh
